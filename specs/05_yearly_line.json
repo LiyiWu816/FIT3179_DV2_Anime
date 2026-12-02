@@ -1,0 +1,467 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "description": "An aligned annual title-count series and year-on-year title differences, measured in the same TV catalogue.",
+  "vconcat": [
+    {
+      "width": 720,
+      "height": 226,
+      "data": {
+        "url": "data/mal_yearly_2006_2025.csv"
+      },
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.year === focusYear"
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "aria": false,
+            "stroke": "#694198",
+            "strokeDash": [
+              4,
+              3
+            ]
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "title": null,
+                "labelOverlap": "greedy",
+                "values": [
+                  2006,
+                  2010,
+                  2015,
+                  2020,
+                  2025
+                ]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "interpolate": "linear",
+            "color": "#817CF5"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "title": null,
+                "labelOverlap": "greedy",
+                "values": [
+                  2006,
+                  2010,
+                  2015,
+                  2020,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "total_anime",
+              "type": "quantitative",
+              "scale": {
+                "zero": false
+              },
+              "title": "TV titles in sample"
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "title": "Release year",
+                "type": "quantitative",
+                "format": "d"
+              },
+              {
+                "field": "total_anime",
+                "type": "quantitative",
+                "title": "TV titles in sample"
+              },
+              {
+                "field": "unique_studios",
+                "type": "quantitative",
+                "title": "Studios appearing"
+              },
+              {
+                "field": "average_score",
+                "type": "quantitative",
+                "title": "Mean title rating (/10)"
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "circle",
+            "cursor": "pointer",
+            "color": "#C75878"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "title": null,
+                "labelOverlap": "greedy",
+                "values": [
+                  2006,
+                  2010,
+                  2015,
+                  2020,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "total_anime",
+              "type": "quantitative",
+              "scale": {
+                "zero": false
+              },
+              "title": "TV titles in sample"
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "title": "Release year",
+                "type": "quantitative",
+                "format": "d"
+              },
+              {
+                "field": "total_anime",
+                "type": "quantitative",
+                "title": "TV titles in sample"
+              },
+              {
+                "field": "unique_studios",
+                "type": "quantitative",
+                "title": "Studios appearing"
+              },
+              {
+                "field": "average_score",
+                "type": "quantitative",
+                "title": "Mean title rating (/10)"
+              }
+            ],
+            "size": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 112
+              },
+              "value": 40
+            },
+            "stroke": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": "#252241"
+              },
+              "value": "#FFFFFF"
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 2
+              },
+              "value": 0.6
+            },
+            "opacity": {
+              "value": 1
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year === 2006 || datum.year === 2025 || datum.year === focusYear || (datum.year === 2010 && (focusYear === null || focusYear === 2010 || abs(focusYear - 2010) > 1))"
+            },
+            {
+              "calculate": "datum.year === 2010 ? datum.total_anime + ' · low' : (datum.year === 2006 || datum.year === 2025) ? datum.total_anime + ' titles' : format(datum.total_anime,'d')",
+              "as": "countLabel"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": {
+              "expr": "datum.year === 2010 ? 14 : -15"
+            },
+            "fontWeight": "bold",
+            "fontSize": 11,
+            "color": "#6D64C9",
+            "cursor": "pointer",
+            "align": {
+              "expr": "datum.year === 2025 ? 'right' : datum.year === 2006 ? 'left' : 'center'"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "total_anime",
+              "type": "quantitative",
+              "scale": {
+                "zero": false
+              }
+            },
+            "text": {
+              "field": "countLabel"
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "title": "Release year",
+                "type": "quantitative",
+                "format": "d"
+              },
+              {
+                "field": "total_anime",
+                "type": "quantitative",
+                "title": "TV titles in sample"
+              },
+              {
+                "field": "unique_studios",
+                "type": "quantitative",
+                "title": "Studios appearing"
+              },
+              {
+                "field": "average_score",
+                "type": "quantitative",
+                "title": "Mean title rating (/10)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "height": 93,
+      "data": {
+        "url": "data/mal_yearly_changes.csv.json"
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "size": {
+              "expr": "min(12, width / 23)"
+            },
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "title": "Year",
+                "labelOverlap": "greedy",
+                "values": [
+                  2006,
+                  2010,
+                  2015,
+                  2020,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "difference",
+              "type": "quantitative",
+              "title": "Change vs prior year",
+              "axis": {
+                "tickCount": 4
+              }
+            },
+            "color": {
+              "condition": {
+                "test": "datum.difference >= 0",
+                "value": "#20A39E"
+              },
+              "value": "#F36B82"
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "quantitative",
+                "format": "d"
+              },
+              {
+                "field": "difference",
+                "type": "quantitative",
+                "title": "Change from previous year (titles)"
+              }
+            ],
+            "stroke": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": "#252241"
+              },
+              "value": "transparent"
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 2
+              },
+              "value": 0
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "joinaggregate": [
+                {
+                  "op": "min",
+                  "field": "difference",
+                  "as": "lowest"
+                }
+              ]
+            },
+            {
+              "filter": "datum.difference === datum.lowest"
+            },
+            {
+              "calculate": "datum.year + ' low · ' + format(datum.difference,'d')",
+              "as": "fall"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -5,
+            "dy": -7,
+            "color": "#802541",
+            "fontWeight": "bold",
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  2006,
+                  2025
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "title": "Year",
+                "labelOverlap": "greedy",
+                "values": [
+                  2006,
+                  2010,
+                  2015,
+                  2020,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "difference",
+              "type": "quantitative",
+              "title": "Change vs prior year",
+              "axis": {
+                "tickCount": 4
+              }
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "quantitative",
+                "format": "d"
+              },
+              {
+                "field": "difference",
+                "type": "quantitative",
+                "title": "Change from previous year (titles)"
+              }
+            ],
+            "text": {
+              "field": "fall"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "x": "shared"
+    }
+  },
+  "spacing": 12,
+  "params": [
+    {
+      "name": "focusYear",
+      "value": null
+    }
+  ]
+}

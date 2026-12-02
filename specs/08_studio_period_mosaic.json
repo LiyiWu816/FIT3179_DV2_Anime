@@ -1,0 +1,397 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 400,
+  "data": {
+    "url": "data/studio_period_credits.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "early": "number",
+        "late": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.decade === 'early'"
+        },
+        {
+          "filter": "datum.studio === focusStudio"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#efe5f2",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "x2": {
+          "value": {
+            "expr": "labelWidth"
+          }
+        },
+        "y": {
+          "field": "start",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "reverse": true
+          }
+        },
+        "y2": {
+          "field": "end"
+        },
+        "tooltip": [
+          {
+            "field": "studio"
+          },
+          {
+            "field": "total",
+            "title": "Credited TV titles"
+          },
+          {
+            "field": "early",
+            "title": "2006–2015"
+          },
+          {
+            "field": "late",
+            "title": "2016–2025"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "left",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              {
+                "expr": "labelWidth"
+              },
+              {
+                "expr": "width"
+              }
+            ]
+          }
+        },
+        "x2": {
+          "field": "right"
+        },
+        "y": {
+          "field": "start",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "reverse": true
+          }
+        },
+        "y2": {
+          "field": "end"
+        },
+        "color": {
+          "field": "period",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "2006–2015",
+              "2016–2025"
+            ],
+            "range": [
+              "#d4c5e1",
+              "#674774"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "title": null,
+            "symbolType": "square"
+          }
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": "#262038"
+          },
+          "value": "#ffffff"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": 2.4
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "(width - labelWidth) * datum.share > 17"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontWeight": "bold",
+        "fontSize": 11,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "centre",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              {
+                "expr": "labelWidth"
+              },
+              {
+                "expr": "width"
+              }
+            ]
+          }
+        },
+        "y": {
+          "field": "middle",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "reverse": true
+          }
+        },
+        "text": {
+          "field": "credits"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.decade === 'early'",
+            "value": "#24142e"
+          },
+          "value": "white"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.decade === 'early'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "align": "left",
+        "limit": {
+          "expr": "labelWidth - 6"
+        },
+        "color": "#31253e",
+        "cursor": "pointer",
+        "fontWeight": {
+          "expr": "datum.studio === focusStudio ? 'bold' : 'normal'"
+        },
+        "dx": 3
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "field": "middle",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "reverse": true
+          }
+        },
+        "text": {
+          "field": "studio"
+        },
+        "tooltip": [
+          {
+            "field": "studio"
+          },
+          {
+            "field": "total",
+            "title": "Credited TV titles"
+          },
+          {
+            "field": "early",
+            "title": "2006–2015"
+          },
+          {
+            "field": "late",
+            "title": "2016–2025"
+          }
+        ],
+        "color": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": "#441951"
+          },
+          "value": "#393049"
+        }
+      }
+    }
+  ],
+  "description": "Mosaic of studio credits. Row height encodes the studio total, width divides its credits between release periods and each tile area represents a title credit. A collaborative title contributes to each credited studio.",
+  "params": [
+    {
+      "name": "focusStudio",
+      "value": "J.C.Staff"
+    },
+    {
+      "name": "labelWidth",
+      "expr": "min(146, width * 0.44)"
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.early + datum.late",
+      "as": "total"
+    },
+    {
+      "stack": "total",
+      "groupby": [],
+      "sort": [
+        {
+          "field": "total",
+          "order": "descending"
+        },
+        {
+          "field": "studio",
+          "order": "ascending"
+        }
+      ],
+      "as": [
+        "start",
+        "end"
+      ],
+      "offset": "normalize"
+    },
+    {
+      "calculate": "(datum.start + datum.end) / 2",
+      "as": "middle"
+    },
+    {
+      "fold": [
+        "early",
+        "late"
+      ],
+      "as": [
+        "decade",
+        "credits"
+      ]
+    },
+    {
+      "calculate": "datum.decade === 'early' ? '2006–2015' : '2016–2025'",
+      "as": "period"
+    },
+    {
+      "calculate": "datum.decade === 'early' ? 0 : datum.early / datum.total",
+      "as": "left"
+    },
+    {
+      "calculate": "datum.decade === 'early' ? datum.early / datum.total : 1",
+      "as": "right"
+    },
+    {
+      "calculate": "(datum.left + datum.right) / 2",
+      "as": "centre"
+    },
+    {
+      "calculate": "datum.credits / datum.total",
+      "as": "share"
+    }
+  ],
+  "encoding": {
+    "tooltip": [
+      {
+        "field": "studio",
+        "type": "nominal",
+        "title": "Credited studio"
+      },
+      {
+        "field": "period",
+        "type": "nominal",
+        "title": "Release period"
+      },
+      {
+        "field": "credits",
+        "type": "quantitative",
+        "title": "Credited TV titles"
+      },
+      {
+        "field": "total",
+        "type": "quantitative",
+        "title": "Both periods"
+      },
+      {
+        "field": "share",
+        "type": "quantitative",
+        "title": "Share of studio credits",
+        "format": ".1%"
+      }
+    ]
+  }
+}

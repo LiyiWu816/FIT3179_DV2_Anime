@@ -1,0 +1,630 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 280,
+  "data": {
+    "url": "data/dentsu_country_2025.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "title": null,
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "x": {
+          "value": -88
+        },
+        "x2": {
+          "value": {
+            "expr": "width"
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#F4E6F4"
+          },
+          "value": "transparent"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "color": "#BAB3D1",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "daily",
+          "type": "quantitative",
+          "title": "Share of all respondents (%)",
+          "scale": {
+            "domain": [
+              0,
+              65
+            ]
+          }
+        },
+        "x2": {
+          "field": "weekly"
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "title": null,
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "datum.country === focusMarket || focusMarket === null",
+            "value": 1
+          },
+          "value": 0.56
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 4.2
+          },
+          "value": 2
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 87,
+        "color": "#126e75",
+        "cursor": "pointer",
+        "shape": "diamond",
+        "filled": true
+      },
+      "encoding": {
+        "x": {
+          "field": "daily",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country === focusMarket || focusMarket === null",
+            "value": 1
+          },
+          "value": 0.56
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ],
+        "stroke": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#252241"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 2
+          },
+          "value": 0.75
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 90,
+        "color": "#bb405c",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "weekly",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country === focusMarket || focusMarket === null",
+            "value": 1
+          },
+          "value": 0.56
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ],
+        "stroke": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#252241"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 2
+          },
+          "value": 0.75
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country === 'Thailand' || datum.country === 'Indonesia' || datum.country === focusMarket"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#A94758",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "weekly",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              65
+            ]
+          }
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "text": {
+          "field": "percent_label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 11,
+        "fontWeight": {
+          "expr": "datum.country === focusMarket ? 'bold' : 'normal'"
+        },
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "text": {
+          "field": "country"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ],
+        "color": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#4c205d"
+          },
+          "value": "#353043"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country === focusMarket"
+        },
+        {
+          "calculate": "datum.daily+'%'",
+          "as": "dailyLabel"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#18575e",
+        "cursor": "pointer",
+        "dy": -9
+      },
+      "encoding": {
+        "x": {
+          "field": "daily",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              65
+            ]
+          }
+        },
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": [
+            "Thailand",
+            "Indonesia",
+            "Japan",
+            "China",
+            "United States",
+            "France",
+            "Italy",
+            "United Kingdom",
+            "Spain",
+            "Poland"
+          ],
+          "axis": {
+            "title": null,
+            "labels": false,
+            "domain": false,
+            "ticks": false,
+            "minExtent": 88,
+            "maxExtent": 88
+          }
+        },
+        "text": {
+          "field": "dailyLabel",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Survey market",
+            "type": "nominal"
+          },
+          {
+            "field": "daily",
+            "title": "Watch daily (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly",
+            "title": "Watch at least weekly (% of all respondents)",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "weekly_not_daily",
+            "type": "quantitative",
+            "title": "At least weekly, excluding daily (percentage points of all respondents)",
+            "format": "d"
+          }
+        ]
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "focusMarket",
+      "value": "Thailand"
+    }
+  ],
+  "padding": {
+    "left": 5,
+    "right": 25,
+    "top": 5,
+    "bottom": 5
+  },
+  "transform": [
+    {
+      "calculate": "datum.weekly + '%'",
+      "as": "percent_label"
+    },
+    {
+      "calculate": "datum.weekly - datum.daily",
+      "as": "weekly_not_daily"
+    }
+  ]
+}

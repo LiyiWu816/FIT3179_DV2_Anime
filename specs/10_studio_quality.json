@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 285,
+  "data": {
+    "url": "data/mal_studios.csv"
+  },
+  "description": "Title counts and mean community scores for 16 selected studios. The selected studio is labelled. DLE has the lowest observed mean in this group.",
+  "params": [
+    {
+      "name": "focusStudio",
+      "value": "J.C.Staff"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.65,
+        "stroke": "white",
+        "strokeWidth": 1,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "total_anime",
+          "type": "quantitative",
+          "title": "Tracked TV titles",
+          "scale": {
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "y": {
+          "field": "average_score",
+          "type": "quantitative",
+          "title": "Mean title rating (/10)",
+          "scale": {
+            "domain": [
+              5.5,
+              8.2
+            ]
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "size": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": 180
+          },
+          "value": 76
+        },
+        "color": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": "#B44071"
+          },
+          "value": "#9C82BB"
+        },
+        "tooltip": [
+          {
+            "field": "studio",
+            "title": "Studio",
+            "type": "nominal"
+          },
+          {
+            "field": "total_anime",
+            "title": "Tracked TV titles",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "rated_anime",
+            "title": "Titles with a rating",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "average_score",
+            "title": "Mean MyAnimeList rating (/10)",
+            "type": "quantitative",
+            "format": ".2f"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "datum.studio === focusStudio || focusStudio === null",
+            "value": 1
+          },
+          "value": 0.55
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": "#20204A"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.studio === focusStudio",
+            "value": 3
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.studio === focusStudio || datum.studio === 'DLE'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -15,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#343954",
+        "cursor": "pointer",
+        "align": {
+          "expr": "datum.total_anime > 100 ? 'right' : datum.total_anime < 45 ? 'left' : 'center'"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "total_anime",
+          "type": "quantitative",
+          "title": "Tracked TV titles",
+          "scale": {
+            "zero": true
+          }
+        },
+        "y": {
+          "field": "average_score",
+          "type": "quantitative",
+          "title": "Mean title rating (/10)",
+          "scale": {
+            "domain": [
+              5.5,
+              8.2
+            ]
+          }
+        },
+        "text": {
+          "field": "studio",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "studio",
+            "title": "Studio",
+            "type": "nominal"
+          },
+          {
+            "field": "total_anime",
+            "title": "Tracked TV titles",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "rated_anime",
+            "title": "Titles with a rating",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "average_score",
+            "title": "Mean MyAnimeList rating (/10)",
+            "type": "quantitative",
+            "format": ".2f"
+          }
+        ]
+      }
+    }
+  ]
+}

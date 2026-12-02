@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 295,
+  "projection": {
+    "type": "equalEarth"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "aria": false,
+        "fill": "#E9EBEE",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.5
+      },
+      "data": {
+        "url": "data/world_watch.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/dentsu_country_2025.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "color": "#F76C6B",
+        "stroke": "white",
+        "strokeWidth": 1.3,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "merch",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              45
+            ],
+            "range": [
+              0,
+              480
+            ],
+            "type": "linear"
+          },
+          "legend": {
+            "title": "Spent over $200 (%)",
+            "orient": "bottom",
+            "values": [
+              15,
+              25,
+              40
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "type": "nominal",
+            "title": "Survey market"
+          },
+          {
+            "field": "reference_city",
+            "type": "nominal",
+            "title": "Map reference city"
+          },
+          {
+            "field": "merch",
+            "type": "quantitative",
+            "title": "Anime viewers who spent over $200 (%)"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "datum.country === focusMarket || focusMarket === null",
+            "value": 1
+          },
+          "value": 0.48
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#17172F"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 3.0
+          },
+          "value": 1
+        },
+        "order": {
+          "field": "isFocused",
+          "type": "quantitative",
+          "sort": "ascending"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "datum.country === focusMarket ? 1 : 0",
+          "as": "isFocused"
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "data/dentsu_country_2025.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.country === focusMarket"
+        },
+        {
+          "calculate": "datum.country + ' · ' + datum.merch + '%'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#24314E",
+        "dy": -17,
+        "cursor": "pointer",
+        "align": {
+          "expr": "datum.longitude > 115 ? 'right' : datum.longitude < -65 ? 'left' : 'center'"
+        }
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "type": "nominal",
+            "title": "Survey market"
+          },
+          {
+            "field": "reference_city",
+            "type": "nominal",
+            "title": "Map reference city"
+          },
+          {
+            "field": "merch",
+            "type": "quantitative",
+            "title": "Anime viewers who spent over $200 (%)"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Bubble area represents the share of surveyed anime viewers spending more than $200; symbols use Natural Earth reference cities.",
+  "params": [
+    {
+      "name": "focusMarket",
+      "value": "Thailand"
+    }
+  ]
+}

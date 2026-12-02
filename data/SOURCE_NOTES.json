@@ -1,0 +1,44 @@
+{
+  "statista": {
+    "source": "Statista Consumer Insights, as reported by Anna Fleck (2025)",
+    "fieldwork": "October 2024–September 2025",
+    "denominator": "Surveyed TV or digital video viewers aged 18–64",
+    "coverage": "10 infographic markets plus four smaller samples given in the article text",
+    "chart": "https://cdn.statcdn.com/Infographic/images/normal/35352.jpeg",
+    "article": "https://www.statista.com/chart/35352/share-of-respondents-who-watch-anime-films-series-on-tv-or-stream-them-in-selected-countries/"
+  },
+  "dentsu": {
+    "source": "dentsu Entertainment Spotlight: Anime, 2025",
+    "url": "https://d3q27bh1u24u2o.cloudfront.net/upload/2025-08/dentsu-anime-report.rqaMytzk.pdf",
+    "pages": {
+      "methods": 2,
+      "frequency": 6,
+      "reasons": 8,
+      "adaptations": 11,
+      "merchandise": 23,
+      "brand": 25
+    },
+    "denominators": "All respondents for viewing frequency; surveyed anime viewers for reasons, adaptation, merchandise and brand opinions."
+  },
+  "aja": {
+    "market2024": "https://aja.gr.jp/download/air2025samary_en",
+    "contracts2024": "https://aja.gr.jp/download/anime-industry-report-2025_summary_jp",
+    "contractsPage": 6,
+    "preliminaryMarket2025": "https://prtimes.jp/main/html/rd/p/000000007.000039770.html",
+    "contractsBasis": "21 responding companies, country-specific contract counts for six Southeast Asian destinations. Reference capitals anchor lines."
+  },
+  "tracker": {
+    "source": "zyhe16/anime-stats-tracker, MyAnimeList via Jikan",
+    "commit": "93978b901e469db5b0adb6e5d772fd7d5b37141c",
+    "scope": "3,777 distinct TV titles in 2006–2025 in the tracker; scores are title-level community means when rated."
+  },
+  "geography": {
+    "source": "Natural Earth 1:110m v5.1.2 (public domain)",
+    "url": "https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson",
+    "features": "Admin 0 countries (Antarctica omitted), Populated Places Simple for contract map anchors."
+  },
+  "media": {
+    "notes": "Two original AI illustrations. Photos credited beside each image, with links to Wikimedia Commons and the relevant licences."
+  },
+  "verification": "Initial source check: 2026-11-28. Submission review: 2026-12-02. See ../DATA_AUDIT.md and run CHECK_PROJECT.py from the site root."
+}

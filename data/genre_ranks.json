@@ -1,0 +1,170 @@
+[
+  {
+    "genre": "Comedy",
+    "metric": "Title count rank",
+    "rank": 1,
+    "raw_value": 1538
+  },
+  {
+    "genre": "Comedy",
+    "metric": "Average rating rank",
+    "rank": 12,
+    "raw_value": 6.83
+  },
+  {
+    "genre": "Action",
+    "metric": "Title count rank",
+    "rank": 2,
+    "raw_value": 1091
+  },
+  {
+    "genre": "Action",
+    "metric": "Average rating rank",
+    "rank": 7,
+    "raw_value": 7.0
+  },
+  {
+    "genre": "Fantasy",
+    "metric": "Title count rank",
+    "rank": 3,
+    "raw_value": 933
+  },
+  {
+    "genre": "Fantasy",
+    "metric": "Average rating rank",
+    "rank": 10,
+    "raw_value": 6.91
+  },
+  {
+    "genre": "Romance",
+    "metric": "Title count rank",
+    "rank": 4,
+    "raw_value": 661
+  },
+  {
+    "genre": "Romance",
+    "metric": "Average rating rank",
+    "rank": 6,
+    "raw_value": 7.1
+  },
+  {
+    "genre": "Adventure",
+    "metric": "Title count rank",
+    "rank": 5,
+    "raw_value": 581
+  },
+  {
+    "genre": "Adventure",
+    "metric": "Average rating rank",
+    "rank": 8,
+    "raw_value": 6.99
+  },
+  {
+    "genre": "Drama",
+    "metric": "Title count rank",
+    "rank": 6,
+    "raw_value": 544
+  },
+  {
+    "genre": "Drama",
+    "metric": "Average rating rank",
+    "rank": 1,
+    "raw_value": 7.29
+  },
+  {
+    "genre": "Sci-Fi",
+    "metric": "Title count rank",
+    "rank": 7,
+    "raw_value": 501
+  },
+  {
+    "genre": "Sci-Fi",
+    "metric": "Average rating rank",
+    "rank": 11,
+    "raw_value": 6.86
+  },
+  {
+    "genre": "Supernatural",
+    "metric": "Title count rank",
+    "rank": 8,
+    "raw_value": 388
+  },
+  {
+    "genre": "Supernatural",
+    "metric": "Average rating rank",
+    "rank": 4,
+    "raw_value": 7.15
+  },
+  {
+    "genre": "Slice of Life",
+    "metric": "Title count rank",
+    "rank": 9,
+    "raw_value": 286
+  },
+  {
+    "genre": "Slice of Life",
+    "metric": "Average rating rank",
+    "rank": 9,
+    "raw_value": 6.97
+  },
+  {
+    "genre": "Mystery",
+    "metric": "Title count rank",
+    "rank": 10,
+    "raw_value": 280
+  },
+  {
+    "genre": "Mystery",
+    "metric": "Average rating rank",
+    "rank": 3,
+    "raw_value": 7.19
+  },
+  {
+    "genre": "Ecchi",
+    "metric": "Title count rank",
+    "rank": 11,
+    "raw_value": 249
+  },
+  {
+    "genre": "Ecchi",
+    "metric": "Average rating rank",
+    "rank": 13,
+    "raw_value": 6.7
+  },
+  {
+    "genre": "Sports",
+    "metric": "Title count rank",
+    "rank": 12,
+    "raw_value": 185
+  },
+  {
+    "genre": "Sports",
+    "metric": "Average rating rank",
+    "rank": 5,
+    "raw_value": 7.14
+  },
+  {
+    "genre": "Suspense",
+    "metric": "Title count rank",
+    "rank": 13,
+    "raw_value": 161
+  },
+  {
+    "genre": "Suspense",
+    "metric": "Average rating rank",
+    "rank": 2,
+    "raw_value": 7.26
+  },
+  {
+    "genre": "Horror",
+    "metric": "Title count rank",
+    "rank": 14,
+    "raw_value": 98
+  },
+  {
+    "genre": "Horror",
+    "metric": "Average rating rank",
+    "rank": 13,
+    "raw_value": 6.7
+  }
+]

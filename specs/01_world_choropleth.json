@@ -1,0 +1,313 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 290,
+  "projection": {
+    "type": "equalEarth"
+  },
+  "data": {
+    "url": "data/world_watch.geojson",
+    "format": {
+      "type": "json",
+      "property": "features"
+    }
+  },
+  "description": "Surveyed TV and digital-video viewers in selected markets. Grey indicates no estimate. Asterisks identify smaller samples.",
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#fff",
+        "strokeWidth": 0.5,
+        "fill": "#EDF0F3"
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.country_label",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "surveyCoverage",
+            "type": "nominal",
+            "title": "Coverage"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "'No survey estimate published here'",
+          "as": "surveyCoverage"
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "isValid(datum.properties.watch_tv_stream)"
+        },
+        {
+          "calculate": "datum.properties.smaller_sample ? 'Smaller sample · article text' : 'Published chart sample'",
+          "as": "sampleStatus"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.75,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "color": {
+          "field": "properties.watch_tv_stream",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              15,
+              55
+            ],
+            "scheme": "redpurple"
+          },
+          "title": "Watch on TV / stream (%)",
+          "legend": {
+            "orient": "bottom",
+            "title": "Watch on TV or streaming (%)",
+            "gradientLength": 150,
+            "values": [
+              15,
+              25,
+              35,
+              45,
+              55
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.country_label",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "properties.watch_tv_stream",
+            "type": "quantitative",
+            "title": "Survey share (%)"
+          },
+          {
+            "field": "sampleStatus",
+            "type": "nominal",
+            "title": "Coverage"
+          }
+        ],
+        "stroke": {
+          "condition": {
+            "test": "datum.properties.iso_a3 === statistaMarket",
+            "value": "#37283d"
+          },
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.properties.iso_a3 === statistaMarket",
+            "value": 1.3
+          },
+          "value": 0.65
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/world_watch.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.properties.watch_tv_stream) && (datum.properties.iso_a3 === 'MYS' || datum.properties.iso_a3 === 'JPN' || datum.properties.iso_a3 === statistaMarket)"
+        },
+        {
+          "calculate": "datum.properties.iso_a3",
+          "as": "iso"
+        },
+        {
+          "calculate": "datum.iso === 'MYS' ? [101.688699,3.139797] : datum.iso === 'JPN' ? [139.749462,35.686963] : geoCentroid(null, datum)",
+          "as": "anchor"
+        },
+        {
+          "calculate": "datum.properties.country_label + ' · ' + datum.properties.watch_tv_stream + '%' + (datum.properties.smaller_sample ? '*' : '')",
+          "as": "label"
+        },
+        {
+          "calculate": "datum.properties.smaller_sample ? 'Smaller sample · article text' : 'Published chart sample'",
+          "as": "sampleStatus"
+        },
+        {
+          "calculate": "datum.anchor[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.anchor[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 34,
+        "shape": {
+          "expr": "datum.iso === statistaMarket ? 'diamond' : 'circle'"
+        },
+        "color": "#39274f",
+        "stroke": "white",
+        "strokeWidth": 1,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "properties.country_label",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "properties.watch_tv_stream",
+            "type": "quantitative",
+            "title": "Survey share (%)"
+          },
+          {
+            "field": "sampleStatus",
+            "type": "nominal",
+            "title": "Coverage"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/world_watch.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.properties.watch_tv_stream) && (datum.properties.iso_a3 === 'MYS' || datum.properties.iso_a3 === 'JPN' || datum.properties.iso_a3 === statistaMarket)"
+        },
+        {
+          "calculate": "datum.properties.iso_a3",
+          "as": "iso"
+        },
+        {
+          "calculate": "datum.iso === 'MYS' ? [101.688699,3.139797] : datum.iso === 'JPN' ? [139.749462,35.686963] : geoCentroid(null, datum)",
+          "as": "anchor"
+        },
+        {
+          "calculate": "datum.properties.country_label + ' · ' + datum.properties.watch_tv_stream + '%' + (datum.properties.smaller_sample ? '*' : '')",
+          "as": "label"
+        },
+        {
+          "calculate": "datum.properties.smaller_sample ? 'Smaller sample · article text' : 'Published chart sample'",
+          "as": "sampleStatus"
+        },
+        {
+          "calculate": "datum.anchor[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.anchor[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": {
+          "expr": "datum.iso === statistaMarket ? 'bold' : 'normal'"
+        },
+        "align": {
+          "expr": "datum.anchor[0] > 28 ? 'right' : 'left'"
+        },
+        "dx": {
+          "expr": "datum.anchor[0] > 28 ? -6 : 6"
+        },
+        "dy": {
+          "expr": "datum.iso === 'MYS' ? 12 : datum.iso === 'JPN' ? -10 : datum.iso === 'PHL' ? (width > 375 ? 13 : 36) : datum.iso === 'IDN' ? 22 : datum.iso === 'VNM' ? -14 : indexof(['USA','BRA','KOR','CHN'], datum.iso) >= 0 ? 13 : indexof(['FRA','DEU'], datum.iso) >= 0 ? -22 : -9"
+        },
+        "color": "#322038",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "tooltip": [
+          {
+            "field": "properties.country_label",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "properties.watch_tv_stream",
+            "type": "quantitative",
+            "title": "Survey share (%)"
+          },
+          {
+            "field": "sampleStatus",
+            "type": "nominal",
+            "title": "Coverage"
+          }
+        ]
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "statistaMarket",
+      "value": "MYS"
+    }
+  ]
+}

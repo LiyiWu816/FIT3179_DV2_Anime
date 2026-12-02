@@ -1,0 +1,8 @@
+The Anime Effect | FIT3179 Data Visualisation 2
+
+Open a terminal in the folder containing index.html. Run:
+
+    py -m http.server 8179 --bind 127.0.0.1
+
+Visit http://127.0.0.1:8179/ in your browser. Press Ctrl+C in the terminal to stop.
+README.md includes setup, controls and verification. DATA_AUDIT.md documents the data.

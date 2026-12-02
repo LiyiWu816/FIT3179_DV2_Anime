@@ -1,0 +1,362 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Reported 2024 anime contract counts for six Southeast Asian destinations in AJA’s survey. Line width encodes the country-specific counts. The lines link representative cities schematically.",
+  "width": "container",
+  "height": 280,
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "projection": {
+    "type": "azimuthalEqualArea",
+    "rotate": [
+      -120,
+      -17,
+      0
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/world_watch.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(['JPN','CHN','TWN','PRK','KOR','VNM','LAO','THA','KHM','MMR','MYS','BRN','PHL','IDN','TLS','PNG'],datum.properties.iso_a3) >= 0"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "aria": false,
+        "fill": "#EBEAF3",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.7
+      }
+    },
+    {
+      "data": {
+        "url": "data/aja_contract_flows.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "strokeCap": "round",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "stroke": {
+          "condition": {
+            "test": "datum.properties.iso === contractMarket",
+            "value": "#B44059"
+          },
+          "value": "#51779B"
+        },
+        "strokeWidth": {
+          "field": "properties.contracts",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              40
+            ],
+            "range": [
+              0,
+              5
+            ],
+            "nice": false
+          },
+          "legend": null
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.properties.iso === contractMarket",
+            "value": 1
+          },
+          "value": {
+            "expr": "contractMarket === null ? 0.86 : 0.60"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.destination",
+            "title": "Destination market",
+            "type": "nominal"
+          },
+          {
+            "field": "properties.contracts",
+            "title": "Reported anime contracts",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "properties.year",
+            "title": "Survey year",
+            "type": "ordinal"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/aja_contract_flows.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "datum.geometry.coordinates[1][0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[1][1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "shape": {
+          "expr": "datum.properties.iso === contractMarket ? 'diamond' : 'circle'"
+        },
+        "size": 49,
+        "angle": 0,
+        "filled": true,
+        "stroke": "white",
+        "strokeWidth": 1,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.properties.iso === contractMarket",
+            "value": "#B44059"
+          },
+          "value": "#51779B"
+        },
+        "tooltip": [
+          {
+            "field": "properties.destination",
+            "title": "Destination market",
+            "type": "nominal"
+          },
+          {
+            "field": "properties.contracts",
+            "title": "Reported anime contracts",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "properties.year",
+            "title": "Survey year",
+            "type": "ordinal"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/aja_contract_flows.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "point",
+        "shape": "diamond",
+        "size": 70,
+        "filled": true,
+        "color": "#302942",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.properties.iso === 'MYS'"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[0][0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[0][1]",
+          "as": "lat"
+        },
+        {
+          "calculate": "'origin'",
+          "as": "anchorRole"
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "data/aja_contract_flows.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.properties.iso === 'MYS'"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[0][0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[0][1]",
+          "as": "lat"
+        },
+        {
+          "calculate": "'origin'",
+          "as": "anchorRole"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "text": "Japan",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "align": "right",
+        "dy": -10,
+        "color": "#242139"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/aja_contract_flows.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "datum.geometry.coordinates[1][0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.geometry.coordinates[1][1]",
+          "as": "lat"
+        },
+        {
+          "filter": "datum.properties.iso === contractMarket"
+        },
+        {
+          "calculate": "datum.properties.destination + ' · ' + datum.properties.contracts",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "align": {
+          "expr": "datum.lon < 113 ? 'left' : 'right'"
+        },
+        "dx": {
+          "expr": "datum.lon < 113 ? 9 : -8"
+        },
+        "dy": {
+          "expr": "datum.properties.iso === 'SGP' || datum.properties.iso === 'IDN' ? 12 : -9"
+        },
+        "color": "#512941",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "properties.destination",
+            "title": "Destination market",
+            "type": "nominal"
+          },
+          {
+            "field": "properties.contracts",
+            "title": "Reported anime contracts",
+            "type": "quantitative",
+            "format": "d"
+          },
+          {
+            "field": "properties.year",
+            "title": "Survey year",
+            "type": "ordinal"
+          }
+        ],
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "contractMarket",
+      "value": "MYS"
+    }
+  ]
+}

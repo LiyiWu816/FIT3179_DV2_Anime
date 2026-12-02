@@ -1,0 +1,335 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Shares of tracked TV titles tagged with each genre each year. Highlight a genre row, a release year column, or their intersection. Titles can carry multiple genre tags.",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 315,
+  "data": {
+    "url": "data/mal_genres_by_year_2006_2025.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "share_pct": "number",
+        "genre_titles": "number",
+        "tracked_tv_titles": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "genreFocus",
+      "value": "Fantasy"
+    },
+    {
+      "name": "focusYear",
+      "value": null
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 1,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "sort": "ascending",
+          "axis": {
+            "title": "Release year",
+            "labelAngle": 0,
+            "labelFontSize": 10,
+            "values": [
+              2006,
+              2010,
+              2015,
+              2020,
+              2025
+            ],
+            "labelOverlap": "greedy"
+          }
+        },
+        "y": {
+          "field": "genre",
+          "type": "nominal",
+          "sort": [
+            "Comedy",
+            "Action",
+            "Fantasy",
+            "Romance",
+            "Adventure",
+            "Drama",
+            "Sci-Fi",
+            "Supernatural",
+            "Slice of Life",
+            "Mystery"
+          ],
+          "axis": {
+            "labels": false,
+            "ticks": false,
+            "domain": false,
+            "minExtent": 74,
+            "maxExtent": 74,
+            "title": null
+          }
+        },
+        "color": {
+          "field": "share_pct",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              13.75,
+              27.5,
+              41.25,
+              55
+            ],
+            "range": [
+              "#f5f0f8",
+              "#d8c6df",
+              "#ae8ab9",
+              "#785583",
+              "#45224f"
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "title": "Share of sampled TV titles (%)",
+            "orient": "bottom",
+            "gradientLength": 135,
+            "values": [
+              0,
+              15,
+              30,
+              45,
+              55
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "genre",
+            "title": "Genre"
+          },
+          {
+            "field": "genre_titles",
+            "type": "quantitative",
+            "title": "Tagged titles"
+          },
+          {
+            "field": "tracked_tv_titles",
+            "type": "quantitative",
+            "title": "All titles in year"
+          },
+          {
+            "field": "share_pct",
+            "type": "quantitative",
+            "title": "Genre share (%)",
+            "format": ".2f"
+          }
+        ],
+        "stroke": {
+          "condition": {
+            "test": "datum.genre === genreFocus || datum.year === focusYear",
+            "value": "#252241"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": [
+            {
+              "test": "datum.genre === genreFocus && datum.year === focusYear",
+              "value": 2.6
+            },
+            {
+              "test": "datum.genre === genreFocus || datum.year === focusYear",
+              "value": 1.2
+            }
+          ],
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "(width >= 400 && (datum.year === 2006 || datum.year === 2025)) || (width >= 500 && datum.genre === genreFocus && datum.year === focusYear)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "baseline": "middle",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "sort": "ascending"
+        },
+        "y": {
+          "field": "genre",
+          "type": "nominal",
+          "sort": [
+            "Comedy",
+            "Action",
+            "Fantasy",
+            "Romance",
+            "Adventure",
+            "Drama",
+            "Sci-Fi",
+            "Supernatural",
+            "Slice of Life",
+            "Mystery"
+          ],
+          "axis": {
+            "labels": false,
+            "ticks": false,
+            "domain": false,
+            "minExtent": 74,
+            "maxExtent": 74,
+            "title": null
+          }
+        },
+        "text": {
+          "field": "share_pct",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "contrast('white', scale('color', datum.share_pct)) > contrast('#20182a', scale('color', datum.share_pct))",
+            "value": "#FFFFFF"
+          },
+          "value": "#20182a"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "genre",
+            "title": "Genre"
+          },
+          {
+            "field": "genre_titles",
+            "type": "quantitative",
+            "title": "Tagged titles"
+          },
+          {
+            "field": "tracked_tv_titles",
+            "type": "quantitative",
+            "title": "All titles in year"
+          },
+          {
+            "field": "share_pct",
+            "type": "quantitative",
+            "title": "Genre share (%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [],
+          "groupby": [
+            "genre"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 11,
+        "cursor": "pointer",
+        "fontWeight": {
+          "expr": "datum.genre === genreFocus ? 'bold' : 'normal'"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "field": "genre",
+          "type": "nominal",
+          "sort": [
+            "Comedy",
+            "Action",
+            "Fantasy",
+            "Romance",
+            "Adventure",
+            "Drama",
+            "Sci-Fi",
+            "Supernatural",
+            "Slice of Life",
+            "Mystery"
+          ],
+          "axis": {
+            "labels": false,
+            "ticks": false,
+            "domain": false,
+            "minExtent": 74,
+            "maxExtent": 74,
+            "title": null
+          }
+        },
+        "text": {
+          "field": "genre"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.genre === genreFocus",
+            "value": "#542562"
+          },
+          "value": "#44394e"
+        },
+        "tooltip": [
+          {
+            "field": "genre",
+            "title": "Select genre"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "params": [
+    {
+      "name": "focusMarket",
+      "value": "Thailand"
+    }
+  ],
+  "height": 280,
+  "description": "Two-column comparison matrix. Every country row labels its two reported anime-viewer percentages on the same scale.",
+  "data": {
+    "url": "data/dentsu_country_2025.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "merch": "number",
+        "brand": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "fold": [
+        "country",
+        "merch",
+        "brand"
+      ],
+      "as": [
+        "metric",
+        "value"
+      ]
+    },
+    {
+      "calculate": "datum.metric === 'country' ? (width < 285 && datum.country === 'United Kingdom' ? 'UK' : datum.country) : datum.value + '%'",
+      "as": "cellLabel"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "metric",
+      "type": "nominal",
+      "sort": [
+        "country",
+        "merch",
+        "brand"
+      ],
+      "axis": {
+        "orient": "top",
+        "title": null,
+        "labelExpr": "datum.label === 'country' ? 'Market' : datum.label === 'merch' ? 'Spent > $200' : 'Like brands more'",
+        "labelAngle": 0,
+        "labelFontSize": 11,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 8
+      }
+    },
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": "ascending",
+      "axis": null
+    },
+    "tooltip": [
+      {
+        "field": "country",
+        "title": "Survey market",
+        "type": "nominal"
+      },
+      {
+        "field": "merch",
+        "title": "Spent over $200 on anime merchandise in past 12 months (%)",
+        "type": "quantitative",
+        "format": "d"
+      },
+      {
+        "field": "brand",
+        "title": "Like brands more when they create anime-inspired products or promotions (%)",
+        "type": "quantitative",
+        "format": "d"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.metric !== 'country'"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 3,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ],
+            "range": [
+              "#FFF5FA",
+              "#C67CA9",
+              "#682657"
+            ]
+          },
+          "legend": {
+            "title": "Anime viewers (%)",
+            "orient": "bottom",
+            "gradientLength": 135,
+            "values": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#252241"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 2.4
+          },
+          "value": 1.3
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.metric === 'country'"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 3,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#EBDEF4"
+          },
+          "value": "#F6F4F8"
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": "#252241"
+          },
+          "value": "#FFFFFF"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.country === focusMarket",
+            "value": 2.4
+          },
+          "value": 1.3
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "limit": {
+          "expr": "width / 3 - 4"
+        },
+        "fontWeight": {
+          "expr": "datum.country === focusMarket || datum.metric !== 'country' ? 'bold' : 'normal'"
+        },
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "text": {
+          "field": "cellLabel",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#252241"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  }
+}

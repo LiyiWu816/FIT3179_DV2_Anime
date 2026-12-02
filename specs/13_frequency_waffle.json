@@ -1,0 +1,89 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": 252,
+  "height": 252,
+  "data": {
+    "url": "data/waffle.json"
+  },
+  "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 1.5
+  },
+  "encoding": {
+    "x": {
+      "field": "column",
+      "type": "ordinal",
+      "axis": null,
+      "scale": {
+        "paddingInner": 0.14,
+        "paddingOuter": 0.04
+      }
+    },
+    "y": {
+      "field": "row",
+      "type": "ordinal",
+      "axis": null,
+      "scale": {
+        "paddingInner": 0.14,
+        "paddingOuter": 0.04
+      },
+      "sort": "descending"
+    },
+    "color": {
+      "field": "frequency",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Daily",
+          "Weekly (not daily)",
+          "Monthly",
+          "Yearly",
+          "Do not watch"
+        ],
+        "range": [
+          "#F76C6B",
+          "#FA9DB0",
+          "#817CF5",
+          "#0D9B98",
+          "#D5DAE2"
+        ]
+      },
+      "title": "Viewing frequency",
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "frequency"
+      },
+      {
+        "field": "percent",
+        "title": "Percent (%)"
+      }
+    ]
+  }
+}

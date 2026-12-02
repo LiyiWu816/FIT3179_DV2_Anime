@@ -1,0 +1,350 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Box plots compare distributions across ten annual observations per period. Whiskers show min–max; dots show individual years.",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "data": {
+    "url": "data/mal_yearly_2006_2025.csv"
+  },
+  "spacing": 19,
+  "transform": [
+    {
+      "calculate": "datum.year <= 2015 ? '2006–2015' : '2016–2025'",
+      "as": "period"
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 720,
+      "height": 111,
+      "encoding": {
+        "y": {
+          "field": "period",
+          "type": "nominal",
+          "sort": [
+            "2006–2015",
+            "2016–2025"
+          ],
+          "title": null,
+          "axis": {
+            "labelLimit": 88,
+            "ticks": false
+          }
+        },
+        "x": {
+          "field": "unique_studios",
+          "type": "quantitative",
+          "title": "Studios appearing in a year",
+          "scale": {
+            "domain": [
+              50,
+              155
+            ],
+            "nice": false
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "boxplot",
+            "extent": "min-max",
+            "size": 21,
+            "color": "#B8AFF1",
+            "median": {
+              "color": "#302C56",
+              "size": 22
+            },
+            "rule": {
+              "color": "#62598F"
+            },
+            "ticks": {
+              "color": "#62598F"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "size": 35,
+            "filled": true,
+            "color": "#B44059",
+            "opacity": 0.7,
+            "yOffset": 9,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Calendar year"
+              },
+              {
+                "field": "unique_studios",
+                "type": "quantitative",
+                "title": "Studios appearing in a year"
+              },
+              {
+                "field": "rated_anime",
+                "type": "quantitative",
+                "title": "Rated titles in year"
+              }
+            ],
+            "stroke": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": "#24162e"
+              },
+              "value": "transparent"
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 2.5
+              },
+              "value": 0
+            },
+            "size": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 90
+              },
+              "value": 35
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "median",
+                  "field": "unique_studios",
+                  "as": "median_unique_studios"
+                }
+              ],
+              "groupby": [
+                "period"
+              ]
+            },
+            {
+              "calculate": "format(datum.median_unique_studios, '~g')",
+              "as": "valueLabel"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -17,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#3d3051"
+          },
+          "encoding": {
+            "x": {
+              "field": "median_unique_studios",
+              "type": "quantitative",
+              "title": "Studios appearing in a year",
+              "scale": {
+                "domain": [
+                  50,
+                  155
+                ],
+                "nice": false
+              },
+              "axis": {
+                "tickCount": 6
+              }
+            },
+            "text": {
+              "field": "valueLabel"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "height": 111,
+      "encoding": {
+        "y": {
+          "field": "period",
+          "type": "nominal",
+          "sort": [
+            "2006–2015",
+            "2016–2025"
+          ],
+          "title": null,
+          "axis": {
+            "labelLimit": 88,
+            "ticks": false
+          }
+        },
+        "x": {
+          "field": "average_score",
+          "type": "quantitative",
+          "title": "Mean title rating in a year",
+          "scale": {
+            "domain": [
+              6.5,
+              7.26
+            ],
+            "nice": false
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "boxplot",
+            "extent": "min-max",
+            "size": 21,
+            "color": "#B8AFF1",
+            "median": {
+              "color": "#302C56",
+              "size": 22
+            },
+            "rule": {
+              "color": "#62598F"
+            },
+            "ticks": {
+              "color": "#62598F"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "size": 35,
+            "filled": true,
+            "color": "#B44059",
+            "opacity": 0.7,
+            "yOffset": 9,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Calendar year"
+              },
+              {
+                "field": "average_score",
+                "type": "quantitative",
+                "title": "Mean title rating in a year"
+              },
+              {
+                "field": "rated_anime",
+                "type": "quantitative",
+                "title": "Rated titles in year"
+              }
+            ],
+            "stroke": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": "#24162e"
+              },
+              "value": "transparent"
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 2.5
+              },
+              "value": 0
+            },
+            "size": {
+              "condition": {
+                "test": "datum.year === focusYear",
+                "value": 90
+              },
+              "value": 35
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "median",
+                  "field": "average_score",
+                  "as": "median_average_score"
+                }
+              ],
+              "groupby": [
+                "period"
+              ]
+            },
+            {
+              "calculate": "format(datum.median_average_score, '.3f')",
+              "as": "valueLabel"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -17,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#3d3051"
+          },
+          "encoding": {
+            "x": {
+              "field": "median_average_score",
+              "type": "quantitative",
+              "title": "Mean title rating in a year",
+              "scale": {
+                "domain": [
+                  6.5,
+                  7.26
+                ],
+                "nice": false
+              },
+              "axis": {
+                "tickCount": 6
+              }
+            },
+            "text": {
+              "field": "valueLabel"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "params": [
+    {
+      "name": "focusYear",
+      "value": null
+    }
+  ]
+}

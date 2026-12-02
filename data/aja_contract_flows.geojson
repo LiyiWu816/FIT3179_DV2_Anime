@@ -1,0 +1,143 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Thailand",
+        "iso": "THA",
+        "anchor": "Bangkok",
+        "contracts": 40,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            100.514699,
+            13.751945
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Malaysia",
+        "iso": "MYS",
+        "anchor": "Kuala Lumpur",
+        "contracts": 33,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            101.688699,
+            3.139797
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Singapore",
+        "iso": "SGP",
+        "anchor": "Singapore",
+        "contracts": 33,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            103.853875,
+            1.294979
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Philippines",
+        "iso": "PHL",
+        "anchor": "Manila",
+        "contracts": 30,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            120.980271,
+            14.606105
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Vietnam",
+        "iso": "VNM",
+        "anchor": "Hanoi",
+        "contracts": 27,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            105.848068,
+            21.035273
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "destination": "Indonesia",
+        "iso": "IDN",
+        "anchor": "Jakarta",
+        "contracts": 23,
+        "year": 2024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.749462,
+            35.686963
+          ],
+          [
+            106.827492,
+            -6.172472
+          ]
+        ]
+      }
+    }
+  ]
+}

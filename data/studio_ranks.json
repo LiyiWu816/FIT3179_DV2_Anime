@@ -1,0 +1,194 @@
+[
+  {
+    "studio": "J.C.Staff",
+    "metric": "Output",
+    "rank": 1,
+    "total_anime": 148,
+    "average_score": 7.21,
+    "rated_anime": 148
+  },
+  {
+    "studio": "J.C.Staff",
+    "metric": "Average score",
+    "rank": 5,
+    "total_anime": 148,
+    "average_score": 7.21,
+    "rated_anime": 148
+  },
+  {
+    "studio": "Studio Deen",
+    "metric": "Output",
+    "rank": 2,
+    "total_anime": 115,
+    "average_score": 6.9,
+    "rated_anime": 114
+  },
+  {
+    "studio": "Studio Deen",
+    "metric": "Average score",
+    "rank": 9,
+    "total_anime": 115,
+    "average_score": 6.9,
+    "rated_anime": 114
+  },
+  {
+    "studio": "OLM",
+    "metric": "Output",
+    "rank": 3,
+    "total_anime": 108,
+    "average_score": 6.83,
+    "rated_anime": 106
+  },
+  {
+    "studio": "OLM",
+    "metric": "Average score",
+    "rank": 10,
+    "total_anime": 108,
+    "average_score": 6.83,
+    "rated_anime": 106
+  },
+  {
+    "studio": "A-1 Pictures",
+    "metric": "Output",
+    "rank": 4,
+    "total_anime": 107,
+    "average_score": 7.39,
+    "rated_anime": 107
+  },
+  {
+    "studio": "A-1 Pictures",
+    "metric": "Average score",
+    "rank": 3,
+    "total_anime": 107,
+    "average_score": 7.39,
+    "rated_anime": 107
+  },
+  {
+    "studio": "Madhouse",
+    "metric": "Output",
+    "rank": 5,
+    "total_anime": 97,
+    "average_score": 7.48,
+    "rated_anime": 97
+  },
+  {
+    "studio": "Madhouse",
+    "metric": "Average score",
+    "rank": 2,
+    "total_anime": 97,
+    "average_score": 7.48,
+    "rated_anime": 97
+  },
+  {
+    "studio": "TMS Entertainment",
+    "metric": "Output",
+    "rank": 6,
+    "total_anime": 85,
+    "average_score": 7.05,
+    "rated_anime": 84
+  },
+  {
+    "studio": "TMS Entertainment",
+    "metric": "Average score",
+    "rank": 7,
+    "total_anime": 85,
+    "average_score": 7.05,
+    "rated_anime": 84
+  },
+  {
+    "studio": "Toei Animation",
+    "metric": "Output",
+    "rank": 7,
+    "total_anime": 83,
+    "average_score": 7.1,
+    "rated_anime": 79
+  },
+  {
+    "studio": "Toei Animation",
+    "metric": "Average score",
+    "rank": 6,
+    "total_anime": 83,
+    "average_score": 7.1,
+    "rated_anime": 79
+  },
+  {
+    "studio": "Sunrise",
+    "metric": "Output",
+    "rank": 8,
+    "total_anime": 78,
+    "average_score": 7.28,
+    "rated_anime": 78
+  },
+  {
+    "studio": "Sunrise",
+    "metric": "Average score",
+    "rank": 4,
+    "total_anime": 78,
+    "average_score": 7.28,
+    "rated_anime": 78
+  },
+  {
+    "studio": "DLE",
+    "metric": "Output",
+    "rank": 9,
+    "total_anime": 77,
+    "average_score": 5.78,
+    "rated_anime": 47
+  },
+  {
+    "studio": "DLE",
+    "metric": "Average score",
+    "rank": 12,
+    "total_anime": 77,
+    "average_score": 5.78,
+    "rated_anime": 47
+  },
+  {
+    "studio": "SILVER LINK.",
+    "metric": "Output",
+    "rank": 10,
+    "total_anime": 70,
+    "average_score": 6.94,
+    "rated_anime": 70
+  },
+  {
+    "studio": "SILVER LINK.",
+    "metric": "Average score",
+    "rank": 8,
+    "total_anime": 70,
+    "average_score": 6.94,
+    "rated_anime": 70
+  },
+  {
+    "studio": "LIDENFILMS",
+    "metric": "Output",
+    "rank": 10,
+    "total_anime": 70,
+    "average_score": 6.83,
+    "rated_anime": 70
+  },
+  {
+    "studio": "LIDENFILMS",
+    "metric": "Average score",
+    "rank": 10,
+    "total_anime": 70,
+    "average_score": 6.83,
+    "rated_anime": 70
+  },
+  {
+    "studio": "Production I.G",
+    "metric": "Output",
+    "rank": 12,
+    "total_anime": 66,
+    "average_score": 7.57,
+    "rated_anime": 66
+  },
+  {
+    "studio": "Production I.G",
+    "metric": "Average score",
+    "rank": 1,
+    "total_anime": 66,
+    "average_score": 7.57,
+    "rated_anime": 66
+  }
+]

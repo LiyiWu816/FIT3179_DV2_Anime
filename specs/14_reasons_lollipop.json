@@ -1,0 +1,129 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 265,
+  "data": {
+    "url": "data/dentsu_reasons.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 3,
+        "color": "#D9DDE5"
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 110,
+        "color": "#F76C6B"
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "reason",
+            "type": "nominal",
+            "title": "Reason"
+          },
+          {
+            "field": "percent",
+            "type": "quantitative",
+            "title": "Share (%)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "baseline": "middle",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#26304C"
+      },
+      "encoding": {
+        "text": {
+          "field": "percent_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.percent + '%'",
+      "as": "percent_label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "reason",
+      "type": "nominal",
+      "sort": [
+        "Distinct stories and worlds",
+        "Wide variety of genres",
+        "Interest in Japanese culture",
+        "Complex emotions & characters",
+        "More adult-oriented stories",
+        "Preferred animation style",
+        "Recommended by friends",
+        "Hollywood sequel fatigue"
+      ],
+      "title": null,
+      "axis": {
+        "labelFontSize": 10,
+        "labelLimit": 140,
+        "labelExpr": "datum.label === 'Complex emotions & characters' ? 'Emotions & characters' : datum.label",
+        "labelPadding": 7
+      }
+    },
+    "x": {
+      "field": "percent",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          45
+        ]
+      },
+      "axis": {
+        "title": "Share of anime viewers (%)",
+        "tickCount": 6
+      }
+    }
+  },
+  "description": "Lollipop: a slim bar from zero, a circle at the true survey percentage and a fixed text label. Uses Vega-Lite layer, as in FIT3179 Week 9 Studio. Multi-response percentages are not summed.",
+  "padding": {
+    "left": 4,
+    "right": 25,
+    "top": 7,
+    "bottom": 9
+  }
+}

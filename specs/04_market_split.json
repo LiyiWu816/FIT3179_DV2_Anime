@@ -1,0 +1,254 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "background": "transparent",
+  "width": "container",
+  "description": "Each row divides broad anime-market spending between Japan and overseas. Annual totals are printed in trillion yen. The 2025 estimate is preliminary.",
+  "height": 134,
+  "data": {
+    "url": "data/aja_market_2024_2025.csv"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "trillion_jpy",
+          "as": "total"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "calculate": "datum.trillion_jpy / datum.total",
+      "as": "share"
+    },
+    {
+      "calculate": "format(datum.share,'.1%')",
+      "as": "share_label"
+    },
+    {
+      "stack": "share",
+      "groupby": [
+        "year"
+      ],
+      "sort": [
+        {
+          "field": "market",
+          "order": "ascending"
+        }
+      ],
+      "as": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "calculate": "(datum.start + datum.end)/2",
+      "as": "mid"
+    },
+    {
+      "calculate": "datum.year + (datum.status === 'Preliminary' ? ' preliminary' : '') + '   ·   ¥' + format(datum.total, '.4f') + ' trillion'",
+      "as": "rowLabel"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "sort": [
+        2024,
+        2025
+      ],
+      "axis": null
+    },
+    "x": {
+      "field": "start",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          1
+        ],
+        "nice": false
+      },
+      "axis": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 28,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x2": {
+          "field": "end"
+        },
+        "color": {
+          "field": "market",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Japan",
+              "Overseas"
+            ],
+            "range": [
+              "#5C526F",
+              "#A34367"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Data year"
+          },
+          {
+            "field": "status",
+            "title": "Publication status"
+          },
+          {
+            "field": "market",
+            "title": "Market"
+          },
+          {
+            "field": "trillion_jpy",
+            "type": "quantitative",
+            "title": "¥ trillion",
+            "format": ".4f"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share",
+            "format": ".1%"
+          }
+        ],
+        "stroke": {
+          "condition": {
+            "test": "toString(datum.year) === marketYear",
+            "value": "#261934"
+          },
+          "value": "transparent"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "toString(datum.year) === marketYear",
+            "value": 2.4
+          },
+          "value": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontWeight": "bold",
+        "fontSize": 11,
+        "color": "white",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "share_label"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Data year"
+          },
+          {
+            "field": "status",
+            "title": "Publication status"
+          },
+          {
+            "field": "market",
+            "title": "Market"
+          },
+          {
+            "field": "trillion_jpy",
+            "type": "quantitative",
+            "title": "¥ trillion",
+            "format": ".4f"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.market === 'Japan'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dy": -23,
+        "fontWeight": {
+          "expr": "toString(datum.year) === marketYear ? 'bold' : 'normal'"
+        },
+        "fontSize": 12,
+        "color": "#302942",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "text": {
+          "field": "rowLabel"
+        }
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "marketYear",
+      "value": "2024"
+    }
+  ]
+}

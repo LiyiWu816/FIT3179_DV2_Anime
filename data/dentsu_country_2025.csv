@@ -1,0 +1,11 @@
+country,iso,weekly,daily,merch,brand,sample_n,longitude,latitude,reference_city
+United States,USA,36,12,40,57,1000,-77.011364,38.901495,"Washington, D.C."
+France,FRA,24,4,27,30,700,2.352992,48.858092,Paris
+Italy,ITA,24,4,23,36,700,12.481313,41.897902,Rome
+Poland,POL,18,3,17,28,700,21.005347,52.230872,Warsaw
+Spain,ESP,20,5,25,39,700,-3.685297,40.401972,Madrid
+United Kingdom,GBR,21,4,31,42,2000,-0.118668,51.501941,London
+China,CHN,40,4,32,54,700,116.394201,39.90172,Beijing
+Indonesia,IDN,56,14,23,44,700,106.827492,-6.172472,Jakarta
+Japan,JPN,40,7,15,24,700,139.749462,35.686963,Tokyo
+Thailand,THA,59,22,31,60,700,100.514699,13.751945,Bangkok

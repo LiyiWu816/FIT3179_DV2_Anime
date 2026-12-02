@@ -1,0 +1,242 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelColor": "#26304C",
+      "titleColor": "#26304C",
+      "labelFontSize": 11,
+      "gridColor": "#EAECF2"
+    },
+    "title": {
+      "font": "Arial",
+      "fontSize": 16,
+      "anchor": "start",
+      "color": "#26304C"
+    },
+    "legend": {
+      "labelFont": "Arial",
+      "labelColor": "#26304C"
+    }
+  },
+  "width": "container",
+  "height": 240,
+  "data": {
+    "url": "data/liveaction.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "share": "number"
+      }
+    }
+  },
+  "description": "Four mutually exclusive opinions from surveyed anime viewers. The centre combines the two excited responses in overview and reports one response when selected.",
+  "params": [
+    {
+      "name": "opinion",
+      "value": null
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.share + '%'",
+      "as": "percentLabel"
+    },
+    {
+      "calculate": "indexof(['Excited only if creators involved','Excited regardless','Neutral','Dislike'], datum.attitude)",
+      "as": "sequence"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 71,
+        "outerRadius": 112,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "theta": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": true
+        },
+        "order": {
+          "field": "sequence",
+          "type": "ordinal",
+          "sort": "ascending"
+        },
+        "detail": {
+          "field": "attitude"
+        },
+        "tooltip": [
+          {
+            "field": "attitude",
+            "title": "Response"
+          },
+          {
+            "field": "share",
+            "title": "Anime viewers (%)",
+            "type": "quantitative"
+          }
+        ],
+        "color": {
+          "field": "attitude",
+          "type": "nominal",
+          "scale": {
+            "range": [
+              "#9c3554",
+              "#654f9a",
+              "#19716e",
+              "#ccd1dc"
+            ],
+            "domain": [
+              "Excited only if creators involved",
+              "Excited regardless",
+              "Neutral",
+              "Dislike"
+            ]
+          },
+          "legend": null
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.attitude === opinion",
+            "value": "#211329"
+          },
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.attitude === opinion",
+            "value": 3
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "radius": 91,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "theta": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": true
+        },
+        "order": {
+          "field": "sequence",
+          "type": "ordinal",
+          "sort": "ascending"
+        },
+        "detail": {
+          "field": "attitude"
+        },
+        "tooltip": [
+          {
+            "field": "attitude",
+            "title": "Response"
+          },
+          {
+            "field": "share",
+            "title": "Anime viewers (%)",
+            "type": "quantitative"
+          }
+        ],
+        "text": {
+          "field": "percentLabel"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.attitude === 'Dislike'",
+            "value": "#292632"
+          },
+          "value": "white"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "(opinion === null ? indexof(datum.attitude, 'Excited') === 0 : datum.attitude === opinion) ? datum.share : 0",
+          "as": "contribution"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "contribution",
+              "as": "percent"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.percent + '%'",
+          "as": "totalLabel"
+        },
+        {
+          "calculate": "opinion === null ? 'Expressed excitement' : opinion === 'Excited only if creators involved' ? 'Creators involved' : opinion === 'Excited regardless' ? 'Excited regardless' : opinion === 'Neutral' ? 'Indifferent' : 'Dislike the idea'",
+          "as": "caption"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 32,
+        "fontWeight": "bold",
+        "dy": -7,
+        "color": "#352440"
+      },
+      "encoding": {
+        "text": {
+          "field": "totalLabel"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "(opinion === null ? indexof(datum.attitude, 'Excited') === 0 : datum.attitude === opinion) ? datum.share : 0",
+          "as": "contribution"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "contribution",
+              "as": "percent"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.percent + '%'",
+          "as": "totalLabel"
+        },
+        {
+          "calculate": "opinion === null ? 'Expressed excitement' : opinion === 'Excited only if creators involved' ? 'Creators involved' : opinion === 'Excited regardless' ? 'Excited regardless' : opinion === 'Neutral' ? 'Indifferent' : 'Dislike the idea'",
+          "as": "caption"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "dy": 16,
+        "color": "#493951"
+      },
+      "encoding": {
+        "text": {
+          "field": "caption"
+        }
+      }
+    }
+  ]
+}
